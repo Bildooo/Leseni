@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulačka pronájmu lešení</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Přidání knihoven pro generování PDF a Word dokumentů -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalkulačka pronájmu lešení</h1>
+        </header>
+        
+        <main>
+            <form id="scaffoldingForm">
+                <div class="form-section">
+                    <h2>Informace o pronájmu</h2>
+                    
+                    <div class="form-group">
+                        <label for="deliveryAddress">Místo pro závoz lešení:</label>
+                        <input type="text" id="deliveryAddress" name="deliveryAddress" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scaffoldingLength">Délka lešení (m):</label>
+                            <input type="number" id="scaffoldingLength" name="scaffoldingLength" min="1" step="0.1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="scaffoldingHeight">Výška lešení (m):</label>
+                            <input type="number" id="scaffoldingHeight" name="scaffoldingHeight" min="1" step="0.1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rentalDays">Délka pronájmu (dny):</label>
+                        <input type="number" id="rentalDays" name="rentalDays" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pricePerSqm">Cena za pronájem za m² na měsíc (Kč):</label>
+                        <input type="number" id="pricePerSqm" name="pricePerSqm" min="1" value="10" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="distance">Počet km (tam i zpátky):</label>
+                        <input type="number" id="distance" name="distance" min="1" step="0.1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pricePerKm">Cena za 1 km dopravy (Kč):</label>
+                        <input type="number" id="pricePerKm" name="pricePerKm" min="1" value="20" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assemblyRequired">Stavba a bourání lešení:</label>
+                        <select id="assemblyRequired" name="assemblyRequired">
+                            <option value="none">Ani stavba, ani bourání</option>
+                            <option value="assembly">Pouze stavba</option>
+                            <option value="disassembly">Pouze bourání</option>
+                            <option value="both">Stavba i bourání</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assemblyPricePerSqm">Cena za stavbu lešení (Kč/m²):</label>
+                            <input type="number" id="assemblyPricePerSqm" name="assemblyPricePerSqm" min="1" value="70" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="disassemblyPricePerSqm">Cena za bourání lešení (Kč/m²):</label>
+                            <input type="number" id="disassemblyPricePerSqm" name="disassemblyPricePerSqm" min="1" value="35" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Kontaktní údaje objednatele</h2>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Jméno:</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerPhone">Telefon:</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerEmail">E-mail:</label>
+                        <input type="email" id="customerEmail" name="customerEmail" required>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Přehled ceny</h2>
+                    <div id="priceSummary" class="price-summary">
+                        <p>Celková plocha lešení: <span id="totalArea">0</span> m²</p>
+                        <p>Cena pronájmu: <span id="rentalPrice">0</span> Kč</p>
+                        <p>Cena za dopravu: <span id="transportPrice">0</span> Kč</p>
+                        <p>Cena za stavbu/bourání: <span id="assemblyPrice">0</span> Kč</p>
+                        <p class="total-price">Celková cena: <span id="totalPrice">0</span> Kč</p>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" id="generatePdf">Vytvořit PDF</button>
+                    <button type="button" id="generateWord">Vytvořit Word dokument</button>
+                </div>
+            </form>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
