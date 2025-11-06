@@ -79,6 +79,18 @@
                             <input type="number" id="disassemblyPricePerSqm" name="disassemblyPricePerSqm" min="1" value="35" required>
                         </div>
                     </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="loadingPricePerSqm">Cena za nakládku lešení (Kč/m²):</label>
+                            <input type="number" id="loadingPricePerSqm" name="loadingPricePerSqm" min="1" value="20" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="unloadingPricePerSqm">Cena za vykládku lešení (Kč/m²):</label>
+                            <input type="number" id="unloadingPricePerSqm" name="unloadingPricePerSqm" min="1" value="15" required>
+                        </div>
+                    </div>
                 </div>
                 
                 <div class="form-section">
@@ -106,7 +118,10 @@
                         <p>Celková plocha lešení: <span id="totalArea">0</span> m²</p>
                         <p>Cena pronájmu: <span id="rentalPrice">0</span> Kč</p>
                         <p>Cena za dopravu: <span id="transportPrice">0</span> Kč</p>
-                        <p>Cena za stavbu/bourání: <span id="assemblyPrice">0</span> Kč</p>
+                        <p>Cena za postavení lešení: <span id="assemblyPrice">0</span> Kč</p>
+                        <p>Cena za zbourání lešení: <span id="disassemblyPrice">0</span> Kč</p>
+                        <p>Cena za nakládku lešení: <span id="loadingPrice">0</span> Kč</p>
+                        <p>Cena za vykládku lešení: <span id="unloadingPrice">0</span> Kč</p>
                         <p class="total-price">Celková cena: <span id="totalPrice">0</span> Kč</p>
                     </div>
                 </div>
