@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: 'Cenová nabídka pronájmu lešení', style: 'header' },
                 { text: '\n' },
                 { text: 'Informace o objednateli', style: 'subheader' },
-                { text: `Adresa: ${deliveryAddress.value}` },
+                { text: `Adresa stavby lešení: ${deliveryAddress.value}` },
                 { text: `Objednatel: ${customerName.value}` },
                 { text: `Telefon: ${customerPhone.value}` },
                 { text: `E-mail: ${customerEmail.value}` },
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h1>Cenová nabídka pronájmu lešení</h1>
                     
                     <h2>Informace o objednateli</h2>
-                    <p><strong>Adresa:</strong> ${deliveryAddress.value}</p>
+                    <p><strong>Adresa stavby lešení:</strong> ${deliveryAddress.value}</p>
                     <p><strong>Objednatel:</strong> ${customerName.value}</p>
                     <p><strong>Telefon:</strong> ${customerPhone.value}</p>
                     <p><strong>E-mail:</strong> ${customerEmail.value}</p>
