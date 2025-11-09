@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const pricePerSqm = document.getElementById('pricePerSqm');
     const distance = document.getElementById('distance');
     const pricePerKm = document.getElementById('pricePerKm');
+    const scaffoldingNets = document.getElementById('scaffoldingNets');
+    const netsPricePerSqm = document.getElementById('netsPricePerSqm');
     const assemblyRequired = document.getElementById('assemblyRequired');
     const assemblyPricePerSqm = document.getElementById('assemblyPricePerSqm');
     const disassemblyPricePerSqm = document.getElementById('disassemblyPricePerSqm');
@@ -23,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Prvky pro zobrazení ceny
     const totalArea = document.getElementById('totalArea');
     const rentalPrice = document.getElementById('rentalPrice');
+    const netsPrice = document.getElementById('netsPrice');
     const transportPrice = document.getElementById('transportPrice');
     const assemblyPrice = document.getElementById('assemblyPrice');
     const disassemblyPrice = document.getElementById('disassemblyPrice');
@@ -45,10 +48,27 @@ document.addEventListener('DOMContentLoaded', function() {
         const area = parseFloat(scaffoldingLength.value) * parseFloat(scaffoldingHeight.value);
         totalArea.textContent = formatNumber(area.toFixed(2));
         
+        // Automatická změna ceny pronájmu pro velké plochy
+        if (area > 800) {
+            pricePerSqm.value = 90;
+        } else {
+            // Nastavit zpět na výchozí hodnotu, pokud je plocha menší
+            if (pricePerSqm.value == 90) {
+                pricePerSqm.value = 120;
+            }
+        }
+        
         // Výpočet ceny pronájmu (na celé měsíce)
         const months = Math.ceil(parseFloat(rentalDays.value) / 30);
         const rental = area * parseFloat(pricePerSqm.value) * months;
         rentalPrice.textContent = formatNumber(rental.toFixed(2));
+        
+        // Výpočet ceny za sítě
+        let nets = 0;
+        if (scaffoldingNets.value === 'yes') {
+            nets = area * parseFloat(netsPricePerSqm.value) * months;
+        }
+        netsPrice.textContent = formatNumber(nets.toFixed(2));
         
         // Výpočet ceny za dopravu
         const transport = parseFloat(distance.value) * parseFloat(pricePerKm.value);
@@ -77,12 +97,13 @@ document.addEventListener('DOMContentLoaded', function() {
         unloadingPrice.textContent = formatNumber(unloading.toFixed(2));
         
         // Celková cena
-        const total = rental + transport + assembly + disassembly + loading + unloading;
+        const total = rental + nets + transport + assembly + disassembly + loading + unloading;
         totalPrice.textContent = formatNumber(total.toFixed(2));
         
         return {
             area: area.toFixed(2),
             rental: rental.toFixed(2),
+            nets: nets.toFixed(2),
             transport: transport.toFixed(2),
             assembly: assembly.toFixed(2),
             disassembly: disassembly.toFixed(2),
@@ -94,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Přidání event listenerů pro automatický přepočet při změně hodnot
-    const inputs = [scaffoldingLength, scaffoldingHeight, rentalDays, pricePerSqm, distance, pricePerKm, assemblyRequired, assemblyPricePerSqm, disassemblyPricePerSqm, loadingPricePerSqm, unloadingPricePerSqm];
+    const inputs = [scaffoldingLength, scaffoldingHeight, rentalDays, pricePerSqm, distance, pricePerKm, scaffoldingNets, netsPricePerSqm, assemblyRequired, assemblyPricePerSqm, disassemblyPricePerSqm, loadingPricePerSqm, unloadingPricePerSqm];
     inputs.forEach(input => {
         input.addEventListener('input', calculatePrice);
     });
@@ -116,14 +137,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Informace o stavbě/bourání
         let assemblyText = '';
         switch (assemblyRequired.value) {
-            case 'none':
-                assemblyText = 'Ne';
-                break;
             case 'assembly':
-                assemblyText = 'Pouze stavba';
-                break;
-            case 'disassembly':
-                assemblyText = 'Pouze bourání';
+                assemblyText = 'Stavba lešení';
                 break;
             case 'both':
                 assemblyText = 'Stavba i bourání';
@@ -149,6 +164,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: 'Informace o pronájmu', style: 'subheader' },
                 { text: `Délka pronájmu: ${rentalDays.value} dní (${monthsText})` },
                 { text: `Cena za pronájem: ${formatNumber(prices.rental)} Kč` },
+                { text: `Sítě na lešení: ${scaffoldingNets.value === 'yes' ? 'Ano' : 'Ne'}` },
+                { text: `Cena za sítě: ${formatNumber(prices.nets)} Kč` },
                 { text: '\n' },
                 { text: 'Doprava', style: 'subheader' },
                 { text: `Cena za km: ${pricePerKm.value} Kč` },
@@ -157,8 +174,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: '\n' },
                 { text: 'Stavba a bourání', style: 'subheader' },
                 { text: `Stavba a bourání: ${assemblyText}` },
-                { text: `Cena za postavení lešení: ${formatNumber(prices.assembly)} Kč` },
-                { text: `Cena za zbourání lešení: ${formatNumber(prices.disassembly)} Kč` },
+                { text: `Cena za postavení lešení: ${formatNumber(prices.assembly)} Kč (${assemblyPricePerSqm.value} Kč/m²)` },
+                { text: `Cena za zbourání lešení: ${formatNumber(prices.disassembly)} Kč (${disassemblyPricePerSqm.value} Kč/m²)` },
                 { text: '\n' },
                 { text: 'Nakládka a vykládka', style: 'subheader' },
                 { text: `Cena za nakládku: ${formatNumber(prices.loading)} Kč` },
@@ -199,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     margin: [0, 15, 0, 0]
                 },
                 note: {
-                    fontSize: 10,
+                    fontSize: 12,
                     italics: true,
                     margin: [0, 5, 0, 5]
                 }
@@ -230,14 +247,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Informace o stavbě/bourání
         let assemblyText = '';
         switch (assemblyRequired.value) {
-            case 'none':
-                assemblyText = 'Ne';
-                break;
             case 'assembly':
-                assemblyText = 'Pouze stavba';
-                break;
-            case 'disassembly':
-                assemblyText = 'Pouze bourání';
+                assemblyText = 'Stavba lešení';
                 break;
             case 'both':
                 assemblyText = 'Stavba i bourání';
@@ -277,6 +288,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h2>Informace o pronájmu</h2>
                     <p><strong>Délka pronájmu:</strong> ${rentalDays.value} dní (${monthsText})</p>
                     <p><strong>Cena za pronájem:</strong> ${formatNumber(prices.rental)} Kč</p>
+                    <p><strong>Sítě na lešení:</strong> ${scaffoldingNets.value === 'yes' ? 'Ano' : 'Ne'}</p>
+                    <p><strong>Cena za sítě:</strong> ${formatNumber(prices.nets)} Kč</p>
                     
                     <h2>Doprava</h2>
                     <p><strong>Cena za km:</strong> ${pricePerKm.value} Kč</p>
@@ -285,8 +298,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     <h2>Stavba a bourání</h2>
                     <p><strong>Stavba a bourání:</strong> ${assemblyText}</p>
-                    <p><strong>Cena za postavení lešení:</strong> ${formatNumber(prices.assembly)} Kč</p>
-                    <p><strong>Cena za zbourání lešení:</strong> ${formatNumber(prices.disassembly)} Kč</p>
+                    <p><strong>Cena za postavení lešení:</strong> ${formatNumber(prices.assembly)} Kč (${assemblyPricePerSqm.value} Kč/m²)</p>
+                    <p><strong>Cena za zbourání lešení:</strong> ${formatNumber(prices.disassembly)} Kč (${disassemblyPricePerSqm.value} Kč/m²)</p>
                     
                     <h2>Nakládka a vykládka</h2>
                     <p><strong>Cena za nakládku:</strong> ${formatNumber(prices.loading)} Kč</p>
