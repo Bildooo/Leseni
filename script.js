@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Detekce, zda aplikace běží v Cordově
+    const isCordova = typeof cordova !== 'undefined';
+    
     // Získání prvků formuláře
     const form = document.getElementById('scaffoldingForm');
     const deliveryAddress = document.getElementById('deliveryAddress');
