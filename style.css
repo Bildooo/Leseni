@@ -118,6 +118,22 @@ button:hover {
     background-color: #2980b9;
 }
 
+footer {
+    background-color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 2px solid #3498db;
+}
+
+footer p {
+    color: #3498db;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    margin-bottom: 3rem;
+}
+
 /* Responzivní design pro mobilní zařízení */
 @media (max-width: 768px) {
     .container {
