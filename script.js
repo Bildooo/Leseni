@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Vytvoření PDF dokumentu s podporou češtiny
         const docDefinition = {
             content: [
-                { text: 'Cenová nabídka pronájmu lešení', style: 'header' },
+                { text: 'SOVA - Cenová nabídka pronájmu lešení', style: 'header' },
                 { text: '\n' },
                 { text: 'Informace o objednateli', style: 'subheader' },
                 { text: `Adresa stavby lešení: ${deliveryAddress.value}`, margin: [0, 0, 0, 5] },
