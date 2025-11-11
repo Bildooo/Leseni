@@ -26,6 +26,7 @@
                         <input type="text" id="deliveryAddress" name="deliveryAddress" required>
                     </div>
                     
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="scaffoldingLength">Délka lešení (m):</label>
@@ -41,11 +42,13 @@
                         * Při půjčení více než 800 m² klesá cena za m² za den z 1,20 Kč/m² na 0,90 Kč/m²
                     </small>
                     
+                    
                     <div class="form-group">
                         <label for="rentalDays">Délka pronájmu (dny):</label>
                         <input type="number" id="rentalDays" name="rentalDays" min="1" required>
                     </div>
                     
+
                     <div class="form-group">
                         <label for="pricePerSqm">Cena za pronájem za m² na den (Kč):</label>
                         <input type="number" id="pricePerSqm" name="pricePerSqm" min="0.01" step="0.01" value="1.20" required>
@@ -55,34 +58,9 @@
                         <small style="color: #666; font-style: italic; display: block; margin-top: 5px; margin-bottom: 2rem;">
                             * Třeba: 50 dní pronájmu se počítá, jako 2 měsíce(60 dní). 
                         </small>
-
-
                     </div>
                     
-                    <div class="form-group">
-                        <label for="distance">Počet km (tam i zpátky):</label>
-                        <input type="number" id="distance" name="distance" min="1" step="0.1" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="pricePerKm">Cena za 1 km dopravy (Kč):</label>
-                        <input type="number" id="pricePerKm" name="pricePerKm" min="1" value="49" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="scaffoldingNets">Sítě na lešení:</label>
-                        <select id="scaffoldingNets" name="scaffoldingNets">
-                            <option value="yes">Ano</option>
-                            <option value="no">Ne</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="netsPricePerSqm">Cena za sítě na lešení (Kč/m² na měsíc):</label>
-                        <input type="number" id="netsPricePerSqm" name="netsPricePerSqm" min="1" value="11" required>
-                    </div>
-                    
-                    <div class="form-group">
+                    <div class="form-group" style="margin-top: 3rem;">
                         <label for="assemblyRequired">Stavba a bourání lešení:</label>
                         <select id="assemblyRequired" name="assemblyRequired">
                             <option value="both">Stavba i bourání</option>
@@ -90,6 +68,7 @@
                         </select>
                     </div>
                     
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="assemblyPricePerSqm">Cena za stavbu lešení (Kč/m²):</label>
@@ -102,7 +81,37 @@
                         </div>
                     </div>
                     
-                    <div class="form-row">
+
+                    <div class="form-group" style="margin-top: 3rem;">
+                        <label for="distance">Počet km (tam i zpátky):</label>
+                        <input type="number" id="distance" name="distance" min="1" step="0.1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pricePerKm">Cena za 1 km dopravy (Kč):</label>
+                        <input type="number" id="pricePerKm" name="pricePerKm" min="1" value="49" required>
+                    </div>
+                    
+                    
+
+                    
+
+                    <div class="form-group" style="margin-top: 3rem;">
+                        <label for="scaffoldingNets">Sítě na lešení:</label>
+                        <select id="scaffoldingNets" name="scaffoldingNets">
+                            <option value="yes">Ano</option>
+                            <option value="no">Ne</option>
+                        </select>
+                    </div>
+                    
+
+                    <div class="form-group">
+                        <label for="netsPricePerSqm">Cena za sítě na lešení (Kč/m² na měsíc):</label>
+                        <input type="number" id="netsPricePerSqm" name="netsPricePerSqm" min="1" value="11" required>
+                    </div>
+                    
+
+                    <div class="form-row" style="margin-top: 2rem;">
                         <div class="form-group">
                             <label for="loadingPricePerSqm">Cena za nakládku lešení (Kč/m²):</label>
                             <input type="number" id="loadingPricePerSqm" name="loadingPricePerSqm" min="1" value="10" required>
@@ -139,14 +148,18 @@
                     <div id="priceSummary" class="price-summary">
                         <p>Celková plocha lešení: <span id="totalArea">0</span> m²</p>
                         <p>Cena pronájmu: <span id="rentalPrice">0</span> Kč</p>
-                        <p>Cena za sítě: <span id="netsPrice">0</span> Kč</p>
-                        <p>Cena za dopravu: <span id="transportPrice">0</span> Kč</p>
                         <p>Cena za postavení lešení: <span id="assemblyPrice">0</span> Kč</p>
                         <p>Cena za zbourání lešení: <span id="disassemblyPrice">0</span> Kč</p>
                         <p>Cena za nakládku lešení: <span id="loadingPrice">0</span> Kč</p>
                         <p>Cena za vykládku lešení: <span id="unloadingPrice">0</span> Kč</p>
+                        <p>Cena za sítě: <span id="netsPrice">0</span> Kč</p>
+                        <p>Cena za dopravu: <span id="transportPrice">0</span> Kč</p>
                         <p class="total-price">Celková cena: <span id="totalPrice">0</span> Kč</p>
                     </div>
+                    <small style="color: #666; font-style: italic; display: block; margin-top: 5px; margin-bottom: 2rem;">
+                        * Ceny jsou bez DPH.
+                    </small>
+
                 </div>
                 
                 <div class="button-group">

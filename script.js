@@ -227,36 +227,51 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: 'Cenová nabídka pronájmu lešení', style: 'header' },
                 { text: '\n' },
                 { text: 'Informace o objednateli', style: 'subheader' },
-                { text: `Adresa stavby lešení: ${deliveryAddress.value}` },
+                { text: `Adresa stavby lešení: ${deliveryAddress.value}`, margin: [0, 0, 0, 5] },
                 { text: `Objednatel: ${customerName.value}` },
                 { text: `Telefon: ${customerPhone.value}` },
                 { text: `E-mail: ${customerEmail.value}` },
                 { text: '\n' },
-                { text: 'Informace o lešení', style: 'subheader' },
+                { text: 'Informace o pronájmu', style: 'subheader' },
                 { text: `Délka lešení: ${scaffoldingLength.value} m` },
                 { text: `Výška lešení: ${scaffoldingHeight.value} m` },
                 { text: `Celková plocha: ${prices.area} m²` },
-                { text: '\n' },
-                { text: 'Informace o pronájmu', style: 'subheader' },
                 { text: `Délka pronájmu: ${rentalDays.value} dní (${monthsText})` },
+                { text: `Cena za pronájem za m² na den: ${pricePerSqm.value} Kč` },
                 { text: `Cena za pronájem: ${formatNumber(prices.rental)} Kč` },
+                { text: '\n' },
+                { text: 'Sítě na lešení', style: 'subheader' },
                 { text: `Sítě na lešení: ${scaffoldingNets.value === 'yes' ? 'Ano' : 'Ne'}` },
+                { text: `Cena za sítě na lešení (Kč/m² na měsíc): ${netsPricePerSqm.value} Kč` },
                 { text: `Cena za sítě: ${formatNumber(prices.nets)} Kč` },
                 { text: '\n' },
                 { text: 'Doprava', style: 'subheader' },
-                { text: `Cena za km: ${pricePerKm.value} Kč` },
-                { text: `Vzdálenost: ${distance.value} km` },
+                { text: `Počet km (tam i zpátky): ${distance.value} km` },
+                { text: `Cena za 1 km dopravy: ${pricePerKm.value} Kč` },
                 { text: `Cena za dopravu: ${formatNumber(prices.transport)} Kč` },
                 { text: '\n' },
-                { text: 'Stavba a bourání', style: 'subheader' },
+                { text: 'Stavba a bourání lešení', style: 'subheader' },
                 { text: `Stavba a bourání: ${assemblyText}` },
-                { text: `Cena za postavení lešení: ${formatNumber(prices.assembly)} Kč (${assemblyPricePerSqm.value} Kč/m²)` },
-                { text: `Cena za zbourání lešení: ${formatNumber(prices.disassembly)} Kč (${disassemblyPricePerSqm.value} Kč/m²)` },
+                { text: `Cena za stavbu lešení: ${assemblyPricePerSqm.value} Kč/m²` },
+                { text: `Cena za postavení lešení: ${formatNumber(prices.assembly)} Kč` },
+                { text: `Cena za bourání lešení: ${disassemblyPricePerSqm.value} Kč/m²` },
+                { text: `Cena za zbourání lešení: ${formatNumber(prices.disassembly)} Kč` },
                 { text: '\n' },
-                { text: 'Nakládka a vykládka', style: 'subheader' },
+                { text: 'Nakládka a vykládka lešení', style: 'subheader' },
+                { text: `Cena za nakládku lešení: ${loadingPricePerSqm.value} Kč/m²` },
                 { text: `Cena za nakládku: ${formatNumber(prices.loading)} Kč` },
+                { text: `Cena za vykládku lešení: ${unloadingPricePerSqm.value} Kč/m²` },
                 { text: `Cena za vykládku: ${formatNumber(prices.unloading)} Kč` },
                 { text: '\n' },
+                { text: 'Přehled ceny', style: 'subheader' },
+                { text: `Celková plocha lešení: ${prices.area} m²` },
+                { text: `Cena pronájmu: ${formatNumber(prices.rental)} Kč` },
+                { text: `Cena za sítě: ${formatNumber(prices.nets)} Kč` },
+                { text: `Cena za dopravu: ${formatNumber(prices.transport)} Kč` },
+                { text: `Cena za postavení lešení: ${formatNumber(prices.assembly)} Kč` },
+                { text: `Cena za zbourání lešení: ${formatNumber(prices.disassembly)} Kč` },
+                { text: `Cena za nakládku lešení: ${formatNumber(prices.loading)} Kč` },
+                { text: `Cena za vykládku lešení: ${formatNumber(prices.unloading)} Kč` },
                 { text: `Celková cena: ${formatNumber(prices.total)} Kč`, style: 'totalPrice' },
                 { text: '\n' },
                 { text: 'Cena platná v případě, že se stavba nachází u příjezdové cesty a nemusí se lešení někam složitě přenášet.', style: 'note' },
@@ -342,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         h1 { text-align: center; margin-bottom: 20px; }
                         h2 { margin-top: 20px; margin-bottom: 10px; }
                         p { margin: 5px 0; }
+                        .address { margin-bottom: 0.5rem; }
                         .total { font-size: 18px; font-weight: bold; margin-top: 20px; }
                         .note { font-size: 10px; font-style: italic; margin: 10px 0; }
                         .contact { margin-top: 30px; }
@@ -351,36 +367,51 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h1>Cenová nabídka pronájmu lešení</h1>
                     
                     <h2>Informace o objednateli</h2>
-                    <p><strong>Adresa stavby lešení:</strong> ${deliveryAddress.value}</p>
+                    <p class="address"><strong>Adresa stavby lešení:</strong> ${deliveryAddress.value}</p>
                     <p><strong>Objednatel:</strong> ${customerName.value}</p>
                     <p><strong>Telefon:</strong> ${customerPhone.value}</p>
                     <p><strong>E-mail:</strong> ${customerEmail.value}</p>
                     
-                    <h2>Informace o lešení</h2>
+                    <h2>Informace o pronájmu</h2>
                     <p><strong>Délka lešení:</strong> ${scaffoldingLength.value} m</p>
                     <p><strong>Výška lešení:</strong> ${scaffoldingHeight.value} m</p>
                     <p><strong>Celková plocha:</strong> ${prices.area} m²</p>
-                    
-                    <h2>Informace o pronájmu</h2>
                     <p><strong>Délka pronájmu:</strong> ${rentalDays.value} dní (${monthsText})</p>
+                    <p><strong>Cena za pronájem za m² na den:</strong> ${pricePerSqm.value} Kč</p>
                     <p><strong>Cena za pronájem:</strong> ${formatNumber(prices.rental)} Kč</p>
+                    
+                    <h2>Sítě na lešení</h2>
                     <p><strong>Sítě na lešení:</strong> ${scaffoldingNets.value === 'yes' ? 'Ano' : 'Ne'}</p>
+                    <p><strong>Cena za sítě na lešení (Kč/m² na měsíc):</strong> ${netsPricePerSqm.value} Kč</p>
                     <p><strong>Cena za sítě:</strong> ${formatNumber(prices.nets)} Kč</p>
                     
                     <h2>Doprava</h2>
-                    <p><strong>Cena za km:</strong> ${pricePerKm.value} Kč</p>
-                    <p><strong>Vzdálenost:</strong> ${distance.value} km</p>
+                    <p><strong>Počet km (tam i zpátky):</strong> ${distance.value} km</p>
+                    <p><strong>Cena za 1 km dopravy:</strong> ${pricePerKm.value} Kč</p>
                     <p><strong>Cena za dopravu:</strong> ${formatNumber(prices.transport)} Kč</p>
                     
-                    <h2>Stavba a bourání</h2>
+                    <h2>Stavba a bourání lešení</h2>
                     <p><strong>Stavba a bourání:</strong> ${assemblyText}</p>
-                    <p><strong>Cena za postavení lešení:</strong> ${formatNumber(prices.assembly)} Kč (${assemblyPricePerSqm.value} Kč/m²)</p>
-                    <p><strong>Cena za zbourání lešení:</strong> ${formatNumber(prices.disassembly)} Kč (${disassemblyPricePerSqm.value} Kč/m²)</p>
+                    <p><strong>Cena za stavbu lešení:</strong> ${assemblyPricePerSqm.value} Kč/m²</p>
+                    <p><strong>Cena za postavení lešení:</strong> ${formatNumber(prices.assembly)} Kč</p>
+                    <p><strong>Cena za bourání lešení:</strong> ${disassemblyPricePerSqm.value} Kč/m²</p>
+                    <p><strong>Cena za zbourání lešení:</strong> ${formatNumber(prices.disassembly)} Kč</p>
                     
-                    <h2>Nakládka a vykládka</h2>
+                    <h2>Nakládka a vykládka lešení</h2>
+                    <p><strong>Cena za nakládku lešení:</strong> ${loadingPricePerSqm.value} Kč/m²</p>
                     <p><strong>Cena za nakládku:</strong> ${formatNumber(prices.loading)} Kč</p>
+                    <p><strong>Cena za vykládku lešení:</strong> ${unloadingPricePerSqm.value} Kč/m²</p>
                     <p><strong>Cena za vykládku:</strong> ${formatNumber(prices.unloading)} Kč</p>
                     
+                    <h2>Přehled ceny</h2>
+                    <p><strong>Celková plocha lešení:</strong> ${prices.area} m²</p>
+                    <p><strong>Cena pronájmu:</strong> ${formatNumber(prices.rental)} Kč</p>
+                    <p><strong>Cena za sítě:</strong> ${formatNumber(prices.nets)} Kč</p>
+                    <p><strong>Cena za dopravu:</strong> ${formatNumber(prices.transport)} Kč</p>
+                    <p><strong>Cena za postavení lešení:</strong> ${formatNumber(prices.assembly)} Kč</p>
+                    <p><strong>Cena za zbourání lešení:</strong> ${formatNumber(prices.disassembly)} Kč</p>
+                    <p><strong>Cena za nakládku lešení:</strong> ${formatNumber(prices.loading)} Kč</p>
+                    <p><strong>Cena za vykládku lešení:</strong> ${formatNumber(prices.unloading)} Kč</p>
                     <p class="total"><strong>Celková cena: ${formatNumber(prices.total)} Kč</strong></p>
                     
                     <p class="note">Cena platná v případě, že se stavba nachází u příjezdové cesty a nemusí se lešení někam složitě přenášet.</p>
