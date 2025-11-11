@@ -46,59 +46,135 @@ document.addEventListener('DOMContentLoaded', function() {
     function calculatePrice() {
         // Výpočet celkové plochy lešení
         const area = parseFloat(scaffoldingLength.value) * parseFloat(scaffoldingHeight.value);
-        totalArea.textContent = formatNumber(area.toFixed(2));
+        const areaValid = !isNaN(area);
+        
+        if (areaValid) {
+            totalArea.textContent = formatNumber(area.toFixed(2));
+            totalArea.parentElement.style.color = '';
+        } else {
+            totalArea.textContent = '0';
+            totalArea.parentElement.style.color = 'red';
+        }
         
         // Automatická změna ceny pronájmu pro velké plochy
-        if (area > 800) {
-            pricePerSqm.value = 90;
+        if (areaValid && area > 800) {
+            pricePerSqm.value = 0.90;
         } else {
             // Nastavit zpět na výchozí hodnotu, pokud je plocha menší
-            if (pricePerSqm.value == 90) {
-                pricePerSqm.value = 120;
+            if (pricePerSqm.value == 0.90) {
+                pricePerSqm.value = 1.20;
             }
         }
         
-        // Výpočet ceny pronájmu (na celé měsíce)
-        const months = Math.ceil(parseFloat(rentalDays.value) / 30);
-        const rental = area * parseFloat(pricePerSqm.value) * months;
-        rentalPrice.textContent = formatNumber(rental.toFixed(2));
+        // Výpočet ceny pronájmu (na celé započaté měsíce)
+        const days = parseFloat(rentalDays.value);
+        const months = Math.ceil(days / 30);
+        const daysCalculated = months * 30; // Přepočet na celé měsíce
+        const rental = areaValid && !isNaN(days) ? area * parseFloat(pricePerSqm.value) * daysCalculated : 0;
+        const rentalValid = !isNaN(rental) && rental > 0;
         
-        // Výpočet ceny za sítě
-        let nets = 0;
-        if (scaffoldingNets.value === 'yes') {
-            nets = area * parseFloat(netsPricePerSqm.value) * months;
+        if (rentalValid) {
+            rentalPrice.textContent = formatNumber(rental.toFixed(2));
+            rentalPrice.parentElement.style.color = '';
+        } else {
+            rentalPrice.textContent = '0';
+            rentalPrice.parentElement.style.color = 'red';
         }
-        netsPrice.textContent = formatNumber(nets.toFixed(2));
+        
+        // Výpočet ceny za sítě (na celé započaté měsíce)
+        let nets = 0;
+        if (scaffoldingNets.value === 'yes' && areaValid && !isNaN(days)) {
+            const netsPricePerDay = parseFloat(netsPricePerSqm.value) / 30; // Převod ceny za měsíc na den
+            nets = area * netsPricePerDay * daysCalculated;
+        }
+        const netsValid = !isNaN(nets) && (scaffoldingNets.value === 'no' || nets > 0);
+        
+        if (netsValid) {
+            netsPrice.textContent = formatNumber(nets.toFixed(2));
+            netsPrice.parentElement.style.color = '';
+        } else {
+            netsPrice.textContent = '0';
+            netsPrice.parentElement.style.color = 'red';
+        }
         
         // Výpočet ceny za dopravu
         const transport = parseFloat(distance.value) * parseFloat(pricePerKm.value);
-        transportPrice.textContent = formatNumber(transport.toFixed(2));
+        const transportValid = !isNaN(transport) && transport > 0;
+        
+        if (transportValid) {
+            transportPrice.textContent = formatNumber(transport.toFixed(2));
+            transportPrice.parentElement.style.color = '';
+        } else {
+            transportPrice.textContent = '0';
+            transportPrice.parentElement.style.color = 'red';
+        }
         
         // Výpočet ceny za stavbu/bourání
         let assembly = 0;
         let disassembly = 0;
         const assemblyType = assemblyRequired.value;
         
-        if (assemblyType === 'assembly' || assemblyType === 'both') {
+        if (areaValid && (assemblyType === 'assembly' || assemblyType === 'both')) {
             assembly = area * parseFloat(assemblyPricePerSqm.value); // Stavba lešení
         }
         
-        if (assemblyType === 'disassembly' || assemblyType === 'both') {
+        if (areaValid && (assemblyType === 'disassembly' || assemblyType === 'both')) {
             disassembly = area * parseFloat(disassemblyPricePerSqm.value); // Bourání lešení
         }
         
-        // Výpočet ceny za nakládku a vykládku
-        const loading = area * parseFloat(loadingPricePerSqm.value);
-        const unloading = area * parseFloat(unloadingPricePerSqm.value);
+        const assemblyValid = !isNaN(assembly) && assembly > 0;
+        const disassemblyValid = !isNaN(disassembly) && (assemblyType === 'assembly' || disassembly > 0);
         
-        assemblyPrice.textContent = formatNumber(assembly.toFixed(2));
-        disassemblyPrice.textContent = formatNumber(disassembly.toFixed(2));
-        loadingPrice.textContent = formatNumber(loading.toFixed(2));
-        unloadingPrice.textContent = formatNumber(unloading.toFixed(2));
+        if (assemblyValid) {
+            assemblyPrice.textContent = formatNumber(assembly.toFixed(2));
+            assemblyPrice.parentElement.style.color = '';
+        } else {
+            assemblyPrice.textContent = '0';
+            assemblyPrice.parentElement.style.color = 'red';
+        }
+        
+        if (disassemblyValid) {
+            disassemblyPrice.textContent = formatNumber(disassembly.toFixed(2));
+            disassemblyPrice.parentElement.style.color = '';
+        } else {
+            disassemblyPrice.textContent = '0';
+            disassemblyPrice.parentElement.style.color = 'red';
+        }
+        
+        // Výpočet ceny za nakládku a vykládku
+        const loading = areaValid ? area * parseFloat(loadingPricePerSqm.value) : 0;
+        const unloading = areaValid ? area * parseFloat(unloadingPricePerSqm.value) : 0;
+        
+        const loadingValid = !isNaN(loading) && loading > 0;
+        const unloadingValid = !isNaN(unloading) && unloading > 0;
+        
+        if (loadingValid) {
+            loadingPrice.textContent = formatNumber(loading.toFixed(2));
+            loadingPrice.parentElement.style.color = '';
+        } else {
+            loadingPrice.textContent = '0';
+            loadingPrice.parentElement.style.color = 'red';
+        }
+        
+        if (unloadingValid) {
+            unloadingPrice.textContent = formatNumber(unloading.toFixed(2));
+            unloadingPrice.parentElement.style.color = '';
+        } else {
+            unloadingPrice.textContent = '0';
+            unloadingPrice.parentElement.style.color = 'red';
+        }
         
         // Celková cena
         const total = rental + nets + transport + assembly + disassembly + loading + unloading;
-        totalPrice.textContent = formatNumber(total.toFixed(2));
+        const totalValid = !isNaN(total) && total > 0;
+        
+        if (totalValid) {
+            totalPrice.textContent = formatNumber(total.toFixed(2));
+            totalPrice.parentElement.style.color = '';
+        } else {
+            totalPrice.textContent = '0';
+            totalPrice.parentElement.style.color = 'red';
+        }
         
         return {
             area: area.toFixed(2),

@@ -13,7 +13,7 @@
 <body>
     <div class="container">
         <header>
-            <h1>Kalkulačka pronájmu lešení</h1>
+            <h1>SOVA - Kalkulačka pronájmu lešení</h1>
         </header>
         
         <main>
@@ -37,6 +37,9 @@
                             <input type="number" id="scaffoldingHeight" name="scaffoldingHeight" min="1" step="0.1" required>
                         </div>
                     </div>
+                    <small style="color: #666; font-style: italic; display: block; margin-top: 5px; margin-bottom: 2rem;">
+                        * Při půjčení více než 800 m² klesá cena za m² za den z 1,20 Kč/m² na 0,90 Kč/m²
+                    </small>
                     
                     <div class="form-group">
                         <label for="rentalDays">Délka pronájmu (dny):</label>
@@ -44,8 +47,16 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="pricePerSqm">Cena za pronájem za m² na měsíc (Kč):</label>
-                        <input type="number" id="pricePerSqm" name="pricePerSqm" min="1" value="120" required>
+                        <label for="pricePerSqm">Cena za pronájem za m² na den (Kč):</label>
+                        <input type="number" id="pricePerSqm" name="pricePerSqm" min="0.01" step="0.01" value="1.20" required>
+                        <small style="color: #666; font-style: italic; display: block; margin-top: 5px;">
+                            * Dny se počítají vždy na celé započaté měsíce(30 dní). 
+                        </small>
+                        <small style="color: #666; font-style: italic; display: block; margin-top: 5px; margin-bottom: 2rem;">
+                            * Třeba: 50 dní pronájmu se počítá, jako 2 měsíce(60 dní). 
+                        </small>
+
+
                     </div>
                     
                     <div class="form-group">
@@ -61,8 +72,8 @@
                     <div class="form-group">
                         <label for="scaffoldingNets">Sítě na lešení:</label>
                         <select id="scaffoldingNets" name="scaffoldingNets">
-                            <option value="no">Ne</option>
                             <option value="yes">Ano</option>
+                            <option value="no">Ne</option>
                         </select>
                     </div>
                     
@@ -74,8 +85,8 @@
                     <div class="form-group">
                         <label for="assemblyRequired">Stavba a bourání lešení:</label>
                         <select id="assemblyRequired" name="assemblyRequired">
-                            <option value="assembly">Stavba lešení</option>
                             <option value="both">Stavba i bourání</option>
+                            <option value="assembly">Stavba lešení</option>
                         </select>
                     </div>
                     
